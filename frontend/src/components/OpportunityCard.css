@@ -1,0 +1,252 @@
+.events-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.event-card {
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Allows margin-top: auto to push buttons down */
+    background: #fdf8ed;
+    border: 1px solid #e9c48b;
+    border-radius: 14px;
+    padding: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    border-color: #d4a456;
+    box-shadow: 0 10px 22px rgba(212, 164, 86, 0.25);
+}
+
+.event-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.categories-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: flex-start;
+}
+
+.event-tag {
+    display: inline-block;
+    background: #2c5f4f;
+    color: #fdf8ed;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.event-tag.status-active {
+    background: #2c614f;
+    color: #ffffff;
+}
+
+.event-tag.status-closed {
+    background: #e5edf3;
+    color: #3f5f72;
+}
+
+.event-tag.status-cancelled {
+    background: #f9d8d4;
+    color: #9f3f32;
+}
+
+.event-tag.status-completed {
+    background: #dcefd1;
+    color: #2c614f;
+}
+
+/* Merged tag styles: Clean box style from team branch */
+.event-category-tag {
+    display: inline-flex;
+    align-items: center;
+    background: #f0ede8;
+    color: #8b7355;
+    border: 1px solid #e0dbd3;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.event-card h5 {
+    color: #1a3c34;
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.event-card p {
+    color: #5c726d;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.event-organisation {
+    display: block;
+    margin-top: 10px;
+    color: #1a3c34;
+    font-size: 15px;
+}
+
+/* Kept the stylish horizontal pill layout from HEAD */
+.item-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    color: #9a8268;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.item-sub span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #f4ead4;
+    color: #1a3c34;
+    font-weight: 700;
+}
+
+.event-deadline {
+    margin-top: 16px;
+    color: #786f5f;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Team layout alignment with smooth modern action button variants */
+.item-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: auto; /* Aligns buttons to bottom of card if content sizes vary */
+    padding-top: 16px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    text-transform: capitalize;
+}
+
+.action-btn.apply-btn {
+    background: #2c614f;
+    color: #ffffff;
+}
+
+.action-btn.apply-btn:hover {
+    background: #1a3c34;
+    box-shadow: 0 4px 12px rgba(44, 97, 79, 0.2);
+    transform: translateY(-1px);
+}
+
+.action-btn.view {
+    background: #ffffff;
+    border-color: #e9c48b;
+    color: #8b7355;
+}
+
+.action-btn.view:hover {
+    background: #f0ede8;
+    color: #1a3c34;
+}
+
+.action-btn.edit {
+    background: #2c614f;
+    color: #ffffff;
+}
+
+.action-btn.edit:hover {
+    background: #1a3c34;
+    box-shadow: 0 4px 12px rgba(44, 97, 79, 0.2);
+    transform: translateY(-1px);
+}
+
+.action-btn.status-btn-pending,
+.action-btn.status-btn-approved,
+.action-btn.status-btn-rejected,
+.action-btn.status-btn-withdrawn,
+.action-btn.status-btn-full {
+    background: #e4e3e3;
+    border-color: #989898;
+    color: #908f8f;
+}
+
+.application-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.application-status-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+.application-status-badge.status-pending {
+    background: #fbe6cd;
+    color: #c36c02;
+}
+
+.application-status-badge.status-approved {
+    background: #dcefd1;
+    color: #2c614f;
+}
+
+.application-status-badge.status-rejected {
+    background: #f9d8d4;
+    color: #9f3f32;
+}
+
+.application-status-badge.status-withdrawn,
+.application-status-badge.status-full {
+    background: #e5edf3;
+    color: #3f5f72;
+}
